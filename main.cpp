@@ -126,7 +126,7 @@ int main(int argc, char* argv[]) {
         // ---- Format ----
         if (doFormat) {
             printJson(root, std::cout, 0, indent, compact, useColor);
-            std::cout << '\n';
+            if (!compact) std::cout << '\n';
         }
 
         if (!doLint && !doFormat && doQuiet) std::cout << "Parsed successfully.\n";
