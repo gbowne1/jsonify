@@ -49,7 +49,25 @@ void run_test(const TestCase& tc) {
     }
 }
 
+bool test_number_getter() {
+    if (JsonParser::parse("-12.5")->getNumber() != -12.5) {
+        return false;
+    }
+
+    const JsonValue boolean(true);
+    try {
+        boolean.getNumber();
+    } catch (const std::runtime_error&) {
+        return true;
+    }
+    return false;
+}
+
 int main() {
+    if (!test_number_getter()) {
+        std::cerr << "FAIL (number getter)\n";
+        return 1;
+    }
     std::cout << "=== JSON Parser Basic Tests ===\n\n";
 
     std::vector<TestCase> tests = {
