@@ -21,7 +21,7 @@ bool JsonValue::getBool()   const {
 }
 
 double JsonValue::getNumber() const {
-    if (std::holds_alternative<bool>(value_)) {
+    if (std::holds_alternative<double>(value_)) {
         return std::get<double>(value_);
     }
     throw std::runtime_error("Cannot retrieve number value, types mismatch");
